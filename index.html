@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#141414">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Now Playing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__badge">현재 상영 중</p>
+          <h2 class="hero__title" id="hero-title">로딩 중...</h2>
+          <p class="hero__overview" id="hero-overview"></p>
+        </div>
+        <aside class="hero__details" id="hero-details">
+          <p class="hero__details-loading" id="hero-details-loading">상세 정보 불러오는 중...</p>
+          <div class="hero__details-body" id="hero-details-body" hidden>
+            <h3 class="hero__details-title" id="hero-details-title"></h3>
+            <dl class="hero__details-list">
+              <div class="hero__details-item">
+                <dt>장르</dt>
+                <dd id="hero-genre"></dd>
+              </div>
+              <div class="hero__details-item">
+                <dt>개봉일</dt>
+                <dd id="hero-release"></dd>
+              </div>
+              <div class="hero__details-item">
+                <dt>상영시간</dt>
+                <dd id="hero-runtime"></dd>
+              </div>
+              <div class="hero__details-item">
+                <dt>평점</dt>
+                <dd id="hero-rating"></dd>
+              </div>
+              <div class="hero__details-item">
+                <dt>감독</dt>
+                <dd id="hero-director"></dd>
+              </div>
+              <div class="hero__details-item">
+                <dt>출연</dt>
+                <dd id="hero-cast"></dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="movies">
+      <div class="movies__header">
+        <h2 class="movies__heading">지금 상영 중인 영화</h2>
+        <div class="movies__sort">
+          <label for="sort-select" class="movies__sort-label">정렬</label>
+          <select id="sort-select" class="movies__sort-select" aria-label="영화 정렬">
+            <option value="default">기본순</option>
+            <option value="title">이름순</option>
+            <option value="rating">평점순</option>
+            <option value="release">개봉일순</option>
+          </select>
+        </div>
+      </div>
+      <div class="movies__grid" id="movies-row">
+        <div class="loading" id="loading">영화를 불러오는 중...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
